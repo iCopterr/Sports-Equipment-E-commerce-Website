@@ -1,0 +1,255 @@
+<!-- this page show the profile -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- header -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile - Chomthip Sport</title> <link rel="stylesheet" href="../styles/styles.css"> <link rel="icon" href="../images/logo.png">
+    <style>
+        .profile-container {
+            max-width: 600px;
+            margin: 40px auto; /* Center the form */
+            padding: 30px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .profile-container h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .profile-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        .profile-container input[type="text"],
+        .profile-container input[type="email"] { /* Added email example */
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Include padding in width */
+            font-size: 1em;
+        }
+        .profile-container input[readonly] { /* Style for read-only fields */
+            background-color: #eee;
+            cursor: not-allowed;
+        }
+        .profile-container button {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.2s ease;
+        }
+        .profile-container button:hover {
+            background-color: #0056b3;
+        }
+        .profile-container .info-display { /* Style for displaying read-only info */
+             margin-bottom: 15px;
+             font-size: 1em;
+             color: #444;
+        }
+        .profile-container .info-display strong {
+             display: inline-block;
+             min-width: 100px; /* Align labels */
+        }
+        #profile-message { /* For success/error messages */
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: bold;
+            display: none; /* Hidden by default */
+        }
+        #profile-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+         #profile-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="headbar">
+             <div class="headbar-container">
+                <div id="lanlogo" style="width: 40px; height: 30px; background-color: grey; border-radius: 50%;"></div>
+                <p>EN</p>
+                <img src="../images/position.png" width="25" height="25" alt="Position" id="positionlogo">
+            </div>
+        </div>
+    </header>
+
+    <div class="searchbar">
+         <div class="search-container">
+            <div class="logo">
+                <a href="index.html"> <img src="../images/home.png" id="home" width="35" height="35" alt="Home"> </a>
+                <a href="index.html"> <h1 id="website-name">Chomthip Sport</h1> </a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search products..." id="input-box" aria-label="Search products">
+                <button type="button" class="searchbutton">Search</button>
+            </div>
+
+            <div class="search-menu">
+                <img src="../images/default_profile_icon.png" id="account" width="30" height="30" alt="Account">
+                <img src="../images/menu_icon.png" id="menu" width="30" height="30" alt="Menu">
+            </div>
+        </div>
+
+        <div class="suggestion-box" style="display: none;">
+            <div class="result-box">
+            </div>
+        </div>
+    </div>
+
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="dropdown">
+                    <p tabindex="0">Men</p>
+                    <div class="dropdown-content">
+                        <a href="product_listing.html?category=men&type=Shoes">Shoes</a>
+                        <a href="product_listing.html?category=men&type=Shirt">Shirt</a>
+                        <a href="product_listing.html?category=men&type=Shorts">Shorts</a>
+                        <a href="product_listing.html?category=men&type=Accessories">Accessories</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <p tabindex="0">Women</p>
+                    <div class="dropdown-content">
+                        <a href="product_listing.html?category=women&type=Shoes">Shoes</a>
+                        <a href="product_listing.html?category=women&type=Shirt">Shirt</a>
+                        <a href="product_listing.html?category=women&type=Shorts">Shorts</a>
+                        <a href="product_listing.html?category=women&type=Accessories">Accessories</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <p tabindex="0">Kid</p>
+                    <div class="dropdown-content">
+                        <a href="product_listing.html?category=kid&type=Shoes">Shoes</a>
+                        <a href="product_listing.html?category=kid&type=Shirt">Shirt</a>
+                        <a href="product_listing.html?category=kid&type=Shorts">Shorts</a>
+                        <a href="product_listing.html?category=kid&type=Accessories">Accessories</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <p tabindex="0">Sport</p>
+                    <div class="dropdown-content">
+                        <a href="product_listing.html?category=sport&type=Football%20Shoes">Football Shoes</a>
+                         <a href="product_listing.html?category=sport&type=Football%20Jersey">Football Jersey</a>
+                         <a href="product_listing.html?category=sport&type=Swimsuit">Swimsuit</a>
+                         <a href="product_listing.html?category=sport&type=Basketball%20Shoes">Basketball Shoes</a>
+                         <a href="product_listing.html?category=sport&type=Basketball%20Shirt">Basketball Shirt</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main>
+        <div class="profile-container">
+            <h1>Profile</h1>
+
+            <div class="info-display">
+                <strong>Username:</strong> <span id="usernameDisplay">Loading...</span>
+            </div>
+             <div class="info-display">
+                <strong>Email:</strong> <span id="emailDisplay">Loading...</span>
+            </div>
+
+             <hr style="margin: 20px 0;">
+
+             <form id="profile-form">
+                 <label for="firstNameInput">First Name:</label>
+                 <input type="text" id="firstNameInput" name="firstName" required>
+
+                 <label for="lastNameInput">Last Name:</label>
+                 <input type="text" id="lastNameInput" name="lastName" required>
+
+                 <button type="submit" id="saveProfileButton">Save Changes</button>
+             </form>
+
+             <div id="profile-message"></div>
+
+             <hr style="margin: 20px 0;">
+
+             <button id="logout-button" style="background-color: #dc3545; margin-top: 10px;">Logout</button>
+
+        </div>
+        <div id="mySidenav" class="sidenav">
+            <a href="javascript:void(0)" class="closebtn" id="closeSidenavBtn">&times;</a>
+            <a href="admin_product_list.html">Product List</a>
+            <a href="add_product.html">Add Product</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-left"> <h1>CHOMTHIP SPORT</h1> </div>
+        <div class="footer-right">
+            <div class="footer-column"> <h3>Contact</h3> <p>012-345-6789</p> </div>
+            <div class="footer-column"> <h3>Follow Us</h3> <p><a href="#">Facebook</a></p> <p><a href="#">Instagram</a></p> <p><a href="#">Line</a></p> </div>
+            <div class="footer-column"> <h3>About</h3> <p><a href="aboutus.html">About Us</a></p> <p><a href="#">Privacy Policy</a></p> <p><a href="#">Terms and Conditions</a></p> </div>
+        </div>
+    </footer>
+
+    <script src="../js/suggestion_box.js"></script> 
+    <script src="../js/sidenav.js"></script> 
+    <script src="../js/search_handler.js"></script> 
+    <script src="../js/profile_handler.js"></script> 
+    <script src="../js/account_icon_handler.js"></script>
+     
+     <script>
+        const logoutBtn = document.getElementById('logout-button');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/admin/logout', { method: 'POST' });
+                    const result = await response.json();
+                    if (result.success) {
+                        window.location.href = result.redirectUrl || '/loginadmin.html';
+                    } else {
+                         displayProfileMessage('Logout failed: ' + (result.message || 'Unknown error'), 'error');
+                    }
+                } catch (err) {
+                     console.error('Logout error:', err);
+                     displayProfileMessage('Logout error. Please check console.', 'error');
+                }
+            });
+        }
+
+         function displayProfileMessage(message, type = 'error') {
+            const messageDiv = document.getElementById('profile-message');
+            if (messageDiv) {
+                messageDiv.textContent = message;
+                messageDiv.className = type; 
+                messageDiv.style.display = 'block';
+                 setTimeout(() => { messageDiv.style.display = 'none'; }, 5000);
+            }
+        }
+    </script>
+
+</body>
+</html>

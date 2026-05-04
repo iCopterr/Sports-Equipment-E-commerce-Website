@@ -1,0 +1,105 @@
+<!-- this page show log-in for admin -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- header title -->
+        <title>LoginAdmin</title>
+        <link rel="stylesheet" href="styles/loginstyles.css">   
+        <link rel="icon" href="images/logo.png">
+    </head>
+
+    <body>
+        <!-- headbar -->
+    <header>
+        <div class="headbar">
+             <div class="headbar-container"> 
+                <div id="lanlogo" style="width: 40px; height: 30px; background-color: grey; border-radius: 50%;"></div> 
+                <p>EN</p> 
+                <img src="../images/position.png" width="25" height="25" alt="Position" id="positionlogo"> 
+            </div> 
+        </div>
+    </header>
+
+    <!-- searchbar -->
+    <div class="searchbar">
+         <div class="search-container"> 
+            <div class="logo"> 
+                <a href="index.html"> <img src="../images/home.png" id="home" width="35" height="35" alt="Home"> </a> 
+                <a href="index.html"> <h1 id="website-name">Chomthip Sport</h1> </a> 
+            </div> 
+            
+            <div class="search-bar"> 
+                <input type="text" placeholder="Search products..." id="input-box" aria-label="Search products"> 
+                <button type="button" class="searchbutton">Search</button> 
+            </div> 
+
+            <div class="search-menu"> 
+                <img src="../images/default_profile_icon.png" id="account" width="30" height="30" alt="Account"> 
+                <img src="../images/menu_icon.png" id="menu" width="30" height="30" alt="Menu"> 
+            </div> 
+        </div>
+
+        <!-- suggestion search -->
+         <div class="suggestion-box" style="display: none;"> 
+            <div class="result-box">
+            </div> 
+        </div>
+    </div> 
+</div>
+    
+        <!-- Content goes here -->
+        <main>
+            <div class="container">
+            <div class="left-container">
+                <img src="images/logo.png" height="500px" width="500px" id="logo">
+            </div>
+            
+            <div class="right-container">
+                <div class="headtext">
+                    <h1 id="welcometext">Welcome!</h1>
+                <h2 id="signintext" style="margin-top: 30px;">Sign in to your Account!</h2>
+                </div>
+
+                <div class="form__group" style="margin-top: 70px;">
+                    <input type="text" class="form__field" placeholder="Username" name="username_admin" id="username_admin" required />
+                    <label for="username" class="form__label">Username</label>
+                  </div>
+                  <div class="form__group">
+                    <input type="password" class="form__field" placeholder="Password" name="password_admin" id="password_admin" required />
+                    <label for="password" class="form__label">Password</label>
+                  </div>
+
+                  <div class="checkbox-wrapper-21">
+                    <label class="control control--checkbox">
+                      Remember me
+                      <input type="checkbox" />
+                      <div class="control__indicator"></div>
+                    </label>
+                  </div>
+
+                  <div class="loginbutton">
+                    <button id="loginbutton">Login</button>
+                    </div>
+                    
+                  </div>
+
+            </div>
+            </div>
+
+            <div id="mySidenav" class="sidenav">
+                <a href="javascript:void(0)" class="closebtn" id="closeSidenavBtn">&times;</a>
+                <a href="admin_product_list.html">Product List</a> <a href="add_product.html">Add Product</a>
+            </div>
+            
+        </main>
+
+    
+        <script src="../js/sidenav.js"></script>
+        <script src="../js/login_admin_handler.js"></script>
+        <script src="../js/account_icon_handler.js"></script>
+        
+    </body>
+
+</html>
+
+

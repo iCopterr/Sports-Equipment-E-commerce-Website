@@ -1,0 +1,338 @@
+<!-- this page show about product listing -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chomthip Sport - Product Listing</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="icon" href="../images/logo.png">
+    <style>
+        body { font-family: sans-serif; }
+
+        #page-title {
+            text-align: center;
+            margin: 30px 0 20px 0;
+            font-size: 1.8em;
+            font-weight: normal;
+            color: #333;
+        }
+
+        #product-listing-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px;
+            padding: 20px;
+            max-width: 1150px; 
+            margin: 20px auto;
+            justify-items: center;
+        }
+
+        .product-grid-item {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0; 
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.2s ease;
+            text-align: center;
+            width: 350px;
+            height: 500px;
+            display: flex; 
+            flex-direction: column;
+            overflow: hidden; 
+        }
+        .product-grid-item:hover {
+             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .product-grid-item a {
+            text-decoration: none;
+            color: inherit;
+            display: flex; 
+            flex-direction: column;
+            flex-grow: 1; 
+        }
+
+        .product-grid-item img {
+            max-width: 100%;
+            max-height: 280px; 
+            height: auto; 
+            object-fit: contain;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            align-self: center;
+        }
+
+         .product-grid-item a > div { 
+              display: flex;
+              flex-direction: column;
+              flex-grow: 1; 
+              justify-content: center; 
+              padding: 0 10px;
+         }
+
+        .product-grid-item h2 {
+            font-size: 0.95em;
+            color: #555555;
+            margin-bottom: 5px;
+            line-height: 1.3;
+            font-weight: normal;
+            overflow: hidden;
+        }
+
+        .product-grid-item p { 
+            font-size: 0.9em;
+            color: #777777;
+            font-weight: normal;
+            margin-top: 5px;
+        }
+        .no-results {
+             grid-column: 1 / -1; text-align: center; padding: 40px 20px;
+             font-size: 1.2em; color: #666;
+         }
+
+         @media (max-width: 1150px) { 
+              #product-listing-container {
+                  grid-template-columns: repeat(2, 1fr);
+                  max-width: 750px; 
+              }
+         }
+         @media (max-width: 770px) {
+              #product-listing-container {
+                  grid-template-columns: 1fr;
+                  max-width: 380px; 
+              }
+         }
+
+        /* Pagination Controls */
+        .pagination-controls { display: flex; justify-content: center; margin: 30px 0 50px 0; gap: 10px; }
+        .pagination-button { padding: 10px 20px; border: 1px solid #ccc; background-color: #f0f0f0; cursor: pointer; border-radius: 5px; }
+        .pagination-button:disabled { background-color: #e0e0e0; cursor: not-allowed; opacity: 0.7; }
+        .pagination-button:not(:disabled):hover { background-color: #ddd; }
+
+         /* Sidenav Styles */
+         .sidenav { height: 100%; width: 0; position: fixed; z-index: 1050; top: 0; right: 0; background-color: #f1f1f1; overflow-x: hidden; padding-top: 60px; transition: 0.5s; box-shadow: -2px 0 5px rgba(0,0,0,0.2); }
+         .sidenav a { padding: 8px 8px 8px 32px; text-decoration: none; font-size: 18px; color: #333; display: block; transition: 0.3s; border-bottom: 1px solid #ddd; }
+         .sidenav a:hover { background-color: #ddd; color: #000; }
+         .sidenav .closebtn { position: absolute; top: 10px; right: 25px; font-size: 36px; margin-left: 50px; border-bottom: none; padding: 0; }
+         .sidenav .closebtn:hover { background-color: transparent; color: #818181; }
+         @media screen and (max-height: 450px) { .sidenav {padding-top: 15px;} .sidenav a {font-size: 18px;} }
+
+    </style>
+</head>
+
+<body>
+    <!-- headbar -->
+    <header>
+        <div class="headbar">
+             <div class="headbar-container"> 
+                <div id="lanlogo" style="width: 40px; height: 30px; background-color: grey; border-radius: 50%;"></div> 
+                <p>EN</p> 
+                <img src="../images/position.png" width="25" height="25" alt="Position" id="positionlogo"> 
+            </div> 
+        </div>
+    </header>
+
+    <!-- searchbar -->
+    <div class="searchbar">
+         <div class="search-container"> 
+            <div class="logo"> 
+                <a href="index.html"> <img src="../images/home.png" id="home" width="35" height="35" alt="Home"> </a> 
+                <a href="index.html"> <h1 id="website-name">Chomthip Sport</h1> </a> 
+            </div> 
+            
+            <div class="search-bar"> 
+                <input type="text" placeholder="Search products..." id="input-box" aria-label="Search products"> 
+                <button type="button" class="searchbutton">Search</button> 
+            </div> 
+
+            <div class="search-menu"> 
+                <img src="../images/default_profile_icon.png" id="account" width="30" height="30" alt="Account"> 
+                <img src="../images/menu_icon.png" id="menu" width="30" height="30" alt="Menu"> 
+            </div> 
+        </div>
+
+        <!-- suggestion search -->
+         <div class="suggestion-box" style="display: none;"> 
+            <div class="result-box">
+            </div> 
+        </div>
+            
+        <!-- nav bar -->
+         <nav class="navbar"> 
+            <div class="nav-container"> 
+                <div class="dropdown"> 
+                    <p tabindex="0">Men</p> 
+                    <div class="dropdown-content"> 
+                        <a href="product_listing.html?category=men&type=Shoes">Shoes</a> 
+                        <a href="product_listing.html?category=men&type=Shirt">Shirt</a> 
+                        <a href="product_listing.html?category=men&type=Shorts">Shorts</a> 
+                        <a href="product_listing.html?category=men&type=Accessories">Accessories</a> 
+                    </div> 
+                </div> 
+
+                <div class="dropdown"> 
+                    <p tabindex="0">Women</p> 
+                    <div class="dropdown-content"> 
+                        <a href="product_listing.html?category=women&type=Shoes">Shoes</a> 
+                        <a href="product_listing.html?category=women&type=Shirt">Shirt</a> 
+                        <a href="product_listing.html?category=women&type=Shorts">Shorts</a> 
+                        <a href="product_listing.html?category=women&type=Accessories">Accessories</a> 
+                    </div> 
+                </div> 
+
+                <div class="dropdown"> 
+                    <p tabindex="0">Kid</p> 
+                    <div class="dropdown-content"> 
+                        <a href="product_listing.html?category=kid&type=Shoes">Shoes</a> 
+                        <a href="product_listing.html?category=kid&type=Shirt">Shirt</a> 
+                        <a href="product_listing.html?category=kid&type=Shorts">Shorts</a> 
+                        <a href="product_listing.html?category=kid&type=Accessories">Accessories</a> 
+                    </div> 
+                </div> 
+
+                <div class="dropdown"> 
+                    <p tabindex="0">Sport</p> 
+                    <div class="dropdown-content"> 
+                        <a href="product_listing.html?category=sport&type=Football%20Shoes">Football Shoes</a>
+                         <a href="product_listing.html?category=sport&type=Football%20Jersey">Football Jersey</a> 
+                         <a href="product_listing.html?category=sport&type=Swimsuit">Swimsuit</a> 
+                         <a href="product_listing.html?category=sport&type=Basketball%20Shoes">Basketball Shoes</a> 
+                         <a href="product_listing.html?category=sport&type=Basketball%20Shirt">Basketball Shirt</a> 
+                         <a href="product_listing?category=sport&type=Sports%20Accessories">Sports Accessories</a>
+                    </div> 
+                </div> 
+            </div> 
+        </nav>
+    </div>
+
+
+    <main>
+        <div class="main-container">
+            <h1 id="page-title">Products</h1>
+            <div class="product-grid-container" id="product-listing-container">
+                <p class="no-results">Loading products...</p>
+            </div>
+            <div class="pagination-controls">
+                <button id="prev-page" class="pagination-button" disabled>Previous</button>
+                <button id="next-page" class="pagination-button" disabled>Next</button>
+            </div>
+        </div>
+        <div id="mySidenav" class="sidenav">
+            <a href="javascript:void(0)" class="closebtn" id="closeSidenavBtn">&times;</a>
+            <a href="admin_product_list.html">Product List</a>
+            <a href="add_product.html">Add Product</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-left"> <h1>CHOMTHIP SPORT</h1> </div> <div class="footer-right"> <div class="footer-column"> <h3>Contact</h3> <p>012-345-6789</p> </div> <div class="footer-column"> <h3>Follow Us</h3> <p><a href="#">Facebook</a></p> <p><a href="#">Instagram</a></p> <p><a href="#">Line</a></p> </div> <div class="footer-column"> <h3>About</h3> <p><a href="aboutus.html">About Us</a></p> <p><a href="#">Privacy Policy</a></p> <p><a href="#">Terms and Conditions</a></p> </div> </div>
+    </footer>
+
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category');
+        const type = urlParams.get('type');
+        // DOM Elements
+        const productContainer = document.getElementById('product-listing-container');
+        const pageTitle = document.getElementById('page-title');
+        const prevPageButton = document.getElementById('prev-page');
+        const nextPageButton = document.getElementById('next-page');
+        // Pagination state
+        const productsPerPage = 9;
+        let currentPage = 0;
+        let allProducts = [];
+
+        // Fetch and Display Logic
+        async function fetchAndDisplayProducts() {
+            if (!productContainer) return;
+            productContainer.innerHTML = '<p class="no-results">Loading products...</p>';
+            let apiUrl = '/products?';
+            const params = [];
+            if (category) params.push(`category=${encodeURIComponent(category)}`);
+            if (type) params.push(`type=${encodeURIComponent(type)}`);
+            apiUrl += params.join('&');
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const products = await response.json();
+                allProducts = products;
+                currentPage = 0;
+                displayProductsPage();
+                updatePaginationButtons();
+                updatePageTitle();
+            } catch (error) {
+                console.error('Error fetching products:', error);
+                productContainer.innerHTML = '<p class="no-results">Could not load products. Please try again later.</p>';
+            }
+        }
+
+        // Display Products for Current Page
+        function displayProductsPage() {
+            if (!productContainer) return;
+            productContainer.innerHTML = '';
+            const start = currentPage * productsPerPage;
+            const end = start + productsPerPage;
+            const currentProducts = allProducts.slice(start, end);
+            if (allProducts.length === 0) {
+                productContainer.innerHTML = '<p class="no-results">No products found matching these criteria.</p>';
+            } else {
+                currentProducts.forEach(product => {
+                    const productDiv = document.createElement('div');
+                    productDiv.classList.add('product-grid-item'); // Use the styled class
+                    const imageUrl = product.image1_url || '/images/placeholder.png';
+                    const productName = product.name || 'N/A';
+                    const priceValue = parseFloat(product.price);
+                    const productPrice = !isNaN(priceValue) ? `$${priceValue.toFixed(2)}` : 'N/A';
+                    // Use the styled HTML structure
+                    productDiv.innerHTML = `
+                        <a href="product_detail/${product.id}">
+                            <img src="${imageUrl}" alt="${productName}">
+                            <div> <h2>${productName}</h2>
+                                <p>${productPrice}</p>
+                            </div>
+                        </a>
+                    `;
+                    productContainer.appendChild(productDiv);
+                });
+            }
+        }
+
+        // Update Page Title
+        function updatePageTitle() {
+            if (!pageTitle) return;
+            const capitalize = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+            let title = 'All Products';
+            const categoryDisplay = capitalize(category);
+            const typeDisplay = capitalize(type);
+            if (categoryDisplay && typeDisplay) title = `${categoryDisplay} - ${typeDisplay}`;
+            else if (categoryDisplay) title = categoryDisplay;
+            else if (typeDisplay) title = typeDisplay;
+            pageTitle.textContent = title;
+        }
+
+        // Update Pagination Buttons
+        function updatePaginationButtons() {
+            if (!prevPageButton || !nextPageButton) return;
+            prevPageButton.disabled = currentPage === 0;
+            nextPageButton.disabled = (currentPage + 1) * productsPerPage >= allProducts.length;
+        }
+
+        // Pagination Event Listeners
+        if (prevPageButton) { prevPageButton.addEventListener('click', () => { if (currentPage > 0) { currentPage--; displayProductsPage(); updatePaginationButtons(); window.scrollTo(0, productContainer.offsetTop - 100); } }); }
+        if (nextPageButton) { nextPageButton.addEventListener('click', () => { if ((currentPage + 1) * productsPerPage < allProducts.length) { currentPage++; displayProductsPage(); updatePaginationButtons(); window.scrollTo(0, productContainer.offsetTop - 100); } }); }
+
+        // Initial Fetch
+        document.addEventListener('DOMContentLoaded', fetchAndDisplayProducts);
+
+    </script>
+
+    <script src="../js/suggestion_box.js"></script>
+    <script src="../js/sidenav.js"></script>
+    <script src="../js/search_handler.js"></script>
+    <script src="../js/account_icon_handler.js"></script>
+
+</body>
+</html>

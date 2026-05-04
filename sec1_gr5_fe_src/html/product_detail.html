@@ -1,0 +1,218 @@
+<!-- this page show product detail -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- header title -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail</title> 
+    <link rel="stylesheet" href="../styles/detailstyles.css">
+    <link rel="icon" href="../images/logo.png">
+    <style>
+    </style>
+</head>
+
+<body>
+    <header>
+         <div class="headbar"> <div class="headbar-container"> <div id="lanlogo" style="width: 40px; height: 30px; background-color: grey; border-radius: 50%;"></div> <p>EN</p> <img src="../images/position.png" width="25" height="25" alt="Position" id="positionlogo"> </div> </div>
+    </header>
+
+    <div class="searchbar">
+         <div class="search-container"> <div class="logo"> <a href="index.html"> <img src="../images/home.png" id="home" width="35" height="35" alt="Home"> </a> <a href="index.html"> <h1 id="website-name">Chomthip Sport</h1> </a> </div> <div class="search-bar"> <input type="text" placeholder="Search products..." id="input-box" aria-label="Search products"> <button type="button" class="searchbutton">Search</button> </div> <div class="search-menu"> <img src="../images/default_profile_icon.png" id="account" width="30" height="30" alt="Account"> <img src="../images/menu_icon.png" id="menu" width="30" height="30" alt="Menu"> </div> </div>
+         <div class="suggestion-box" style="display: none;"> <div class="result-box"></div> </div>
+         <nav class="navbar"> <div class="nav-container"> <div class="dropdown"> <p tabindex="0">Men</p> <div class="dropdown-content"> <a href="product_listing?category=men&type=Shoes">Shoes</a> <a href="product_listing?category=men&type=Shirt">Shirt</a> <a href="product_listing?category=men&type=Shorts">Shorts</a> <a href="product_listing?category=men&type=Accessories">Accessories</a> </div> </div> <div class="dropdown"> <p tabindex="0">Women</p> <div class="dropdown-content"> <a href="product_listing?category=women&type=Shoes">Shoes</a> <a href="product_listing?category=women&type=Shirt">Shirt</a> <a href="product_listing?category=women&type=Shorts">Shorts</a> <a href="product_listing?category=women&type=Accessories">Accessories</a> </div> </div> <div class="dropdown"> <p tabindex="0">Kid</p> <div class="dropdown-content"> <a href="product_listing?category=kid&type=Shoes">Shoes</a> <a href="product_listing?category=kid&type=Shirt">Shirt</a> <a href="product_listing?category=kid&type=Shorts">Shorts</a> <a href="product_listing?category=kid&type=Accessories">Accessories</a> </div> </div> <div class="dropdown"> <p tabindex="0">Sport</p> <div class="dropdown-content"> <a href="product_listing?category=sport&type=Football%20Shoes">Football Shoes</a> <a href="product_listing?category=sport&type=Football%20Jersey">Football Jersey</a> <a href="product_listing?category=sport&type=Swimsuit">Swimsuit</a> <a href="product_listing?category=sport&type=Basketball%20Shoes">Basketball Shoes</a> <a href="product_listing?category=sport&type=Basketball%20Shirt">Basketball Shirt</a> </div> </div> </div> </nav>
+    </div>
+
+
+    <main>
+      <div class="product-detail">
+
+          <div class="image-section">
+              <img id="mainImage" src="" alt="Main product image" width="400px"> <div class="thumbnail-row">
+                  <img id="thumb1" class="thumb-img" onclick="changeImage(this)" alt="Thumbnail 1" src=""> <img id="thumb2" class="thumb-img" onclick="changeImage(this)" alt="Thumbnail 2" src=""> <img id="thumb3" class="thumb-img" onclick="changeImage(this)" alt="Thumbnail 3" src=""> </div>
+          </div>
+
+          <div class="info-section">
+              <h2 id="productname">Loading Product...</h2>
+              <p id="pricetag"><strong>Price:</strong> Loading...</p>
+              <p id="productdesc">Loading description...</p>
+
+              <div class="size-select" id="size-select-container" style="display: none;"> <p><strong>Select Size:</strong></p>
+                  <select id="size-dropdown" name="size">
+                      </select>
+                  <p id="selected-size" style="margin-top: 10px;"></p>
+              </div>
+
+              <button>Add to Basket</button>
+          </div>
+      </div>
+
+      <div id="mySidenav" class="sidenav">
+          <a href="javascript:void(0)" class="closebtn" id="closeSidenavBtn">&times;</a>
+          <a href="admin_product_list.html">Product List</a>
+          <a href="add_product.html">Add Product</a>
+          </div>
+      </main>
+
+    <footer>
+        <div class="footer-left"> <h1>CHOMTHIP SPORT</h1> </div> <div class="footer-right"> <div class="footer-column"> <h3>Contact</h3> <p>012-345-6789</p> </div> <div class="footer-column"> <h3>Follow Us</h3> <p><a href="#">Facebook</a></p> <p><a href="#">Instagram</a></p> <p><a href="#">Line</a></p> </div> <div class="footer-column"> <h3>About</h3> <p><a href="aboutus.html">About Us</a></p> <p><a href="#">Privacy Policy</a></p> <p><a href="#">Terms and Conditions</a></p> </div> </div>
+    </footer>
+
+    <script>
+        // --- Product Detail Logic ---
+        function changeImage(element) {
+            const mainImage = document.getElementById("mainImage");
+            if (mainImage && element.src) { // Check if elements exist and src is valid
+                mainImage.src = element.src;
+                mainImage.alt = element.alt;
+            }
+        }
+
+        let selectedSize = null; // Keep track of selected size
+
+        // Get product ID from URL path
+        const pathParts = window.location.pathname.split('/');
+        const productId = pathParts.pop() || pathParts.pop(); // Handles trailing slash
+
+        // Get DOM elements
+        const sizeSelectContainer = document.getElementById('size-select-container');
+        const sizeDropdown = document.getElementById('size-dropdown');
+        const selectedSizeDisplay = document.getElementById('selected-size');
+        const productNameEl = document.getElementById("productname");
+        const productDescEl = document.getElementById("productdesc");
+        const priceTagEl = document.getElementById("pricetag");
+        const mainImageEl = document.getElementById("mainImage");
+        const thumb1El = document.getElementById("thumb1");
+        const thumb2El = document.getElementById("thumb2");
+        const thumb3El = document.getElementById("thumb3");
+
+        // Add event listener for size dropdown change
+        if (sizeDropdown) {
+            sizeDropdown.addEventListener('change', () => {
+                selectedSize = sizeDropdown.value;
+                if (selectedSizeDisplay) {
+                     selectedSizeDisplay.textContent = selectedSize ? "Selected Size: " + selectedSize : ""; // Show only if a size is selected
+                }
+            });
+        }
+
+        // Fetch product data
+        if (productId && !isNaN(productId)) { // Check if productId is valid
+            fetch(`/api/product/${productId}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(product => {
+                    // Populate product info
+                    if (productNameEl) productNameEl.textContent = product.name || 'Product Name Unavailable';
+                    if (productDescEl) productDescEl.textContent = product.description || 'No description available.';
+                    const priceValue = parseFloat(product.price);
+                    if (priceTagEl) priceTagEl.innerHTML = `<strong>Price:</strong> ${!isNaN(priceValue) ? '฿' + priceValue.toFixed(2) : 'N/A'}`; // Use innerHTML for strong tag
+
+                    // Populate images
+                    const defaultImage = '/images/placeholder.png'; // Define a placeholder
+                    if (mainImageEl) {
+                        mainImageEl.src = product.image1_url || defaultImage;
+                        mainImageEl.alt = product.name || 'Main product image';
+                    }
+                    if (thumb1El) {
+                         thumb1El.src = product.image1_url || defaultImage;
+                         thumb1El.alt = "Thumbnail 1 - " + (product.name || '');
+                         thumb1El.style.display = product.image1_url ? 'inline-block' : 'none'; // Hide if no image
+                    }
+                     if (thumb2El) {
+                         thumb2El.src = product.image2_url || defaultImage;
+                         thumb2El.alt = "Thumbnail 2 - " + (product.name || '');
+                         thumb2El.style.display = product.image2_url ? 'inline-block' : 'none'; // Hide if no image
+                    }
+                     if (thumb3El) {
+                         thumb3El.src = product.image3_url || defaultImage;
+                         thumb3El.alt = "Thumbnail 3 - " + (product.name || '');
+                         thumb3El.style.display = product.image3_url ? 'inline-block' : 'none'; // Hide if no image
+                    }
+
+                    // Update page title
+                    document.title = product.name || 'Product Detail';
+
+                    // Handle size display based on product type and category
+                    if (sizeSelectContainer && sizeDropdown) {
+                         sizeDropdown.innerHTML = '<option value="">Select Size...</option>'; // Add default option
+                         selectedSizeDisplay.textContent = ""; // Clear previous selection display
+                         selectedSize = null; // Reset selected size
+
+                         const productTypeLower = product.type ? product.type.toLowerCase() : '';
+                         const productCatLower = product.category ? product.category.toLowerCase() : '';
+
+                         if (productTypeLower === 'shoes' || (productCatLower === 'sport' && (productTypeLower === 'football shoes' || productTypeLower === 'basketball shoes'))) {
+                             displayShoeSizes(productCatLower);
+                             sizeSelectContainer.style.display = 'block'; // Show size selection
+                         } else if (
+                             productTypeLower === 'shirt' ||
+                             productTypeLower === 'shorts' ||
+                             (productCatLower === 'sport' &&
+                                 (productTypeLower === 'football jersey' ||
+                                  productTypeLower === 'swimsuit' ||
+                                  productTypeLower === 'basketball shirt'))
+                         ) {
+                             displayClothingSizes();
+                             sizeSelectContainer.style.display = 'block'; // Show size selection
+                         } else {
+                             sizeSelectContainer.style.display = 'none'; // Hide size selection for other types
+                         }
+                     }
+
+                })
+                .catch(error => {
+                    console.error('Failed to load product:', error);
+                     if (productNameEl) productNameEl.textContent = 'Product Not Found';
+                     if (productDescEl) productDescEl.textContent = 'Could not load product details.';
+                     if (priceTagEl) priceTagEl.textContent = '';
+                     if (sizeSelectContainer) sizeSelectContainer.style.display = 'none';
+                });
+        } else {
+             console.error('Invalid or missing product ID in URL.');
+             if (productNameEl) productNameEl.textContent = 'Invalid Product ID';
+             if (sizeSelectContainer) sizeSelectContainer.style.display = 'none';
+        }
+
+
+        // --- Helper functions for sizes ---
+        function displayShoeSizes(category) {
+            if (!sizeDropdown) return;
+            let sizes = [];
+            // Use lowercase comparison for category
+            if (category === 'kid') {
+                sizes = [1, 2, 3, 4, 5]; // Example Kid shoe sizes
+            } else {
+                sizes = [6, 7, 8, 9, 10, 11, 12]; // Example Men's/Women's shoe sizes
+            }
+            sizes.forEach(size => {
+                const option = document.createElement('option');
+                option.value = size + ' UK';
+                option.textContent = size + ' UK';
+                sizeDropdown.appendChild(option);
+            });
+        }
+
+        function displayClothingSizes() {
+            if (!sizeDropdown) return;
+            const clothingSizes = ['XS', 'S', 'M', 'L', 'XL'];
+            clothingSizes.forEach(size => {
+                const option = document.createElement('option');
+                option.value = size;
+                option.textContent = size;
+                sizeDropdown.appendChild(option);
+            });
+        }
+    </script>
+
+    <script src="../js/suggestion_box.js"></script>
+    <script src="../js/search_handler.js"></script>
+    <script src="../js/sidenav.js"></script>
+    <script src="../js/account_icon_handler.js"></script>
+
+</body>
+</html>

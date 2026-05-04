@@ -1,0 +1,448 @@
+<!-- this page is show about seach the result -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- header -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Chomthip Sport</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="icon" href="../images/logo.png">
+    <style>
+
+        .search-heading { 
+            text-align: center; margin-top: 20px; margin-bottom: 10px; font-size: 1.5em; color: #333; }
+        .search-term-display { font-weight: bold; color: #007bff; }
+        #filter-popup-button { 
+            display: block; margin: 20px auto; padding: 10px 25px; border: none; border-radius: 6px; background-color: #28a745; color: white; cursor: pointer; font-size: 1.1em; transition: background-color 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); }
+        #filter-popup-button:hover { background-color: #218838; box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3); }
+        .filter-container { 
+             display: none; position: absolute; left: 50%; transform: translateX(-50%); background-color: #ffffff; padding: 25px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); z-index: 1001; margin-top: 5px; border: 1px solid #ddd; width: 90%; max-width: 350px; box-sizing: border-box; }
+        .filter-container.show { display: block; }
+        .filter-group { margin-bottom: 15px; }
+        .filter-group label { display: block; font-size: 0.95em; margin-bottom: 5px; color: #555; font-weight: 500; }
+        .filter-group select, .filter-group input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em; box-sizing: border-box; }
+        input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+        #filter-button, #reset-button { 
+             width: calc(50% - 5px); padding: 12px 15px; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 1em; transition: background-color 0.3s ease; margin-top: 10px; box-sizing: border-box; }
+        #filter-button { background-color: #007bff; margin-right: 10px; }
+        #filter-button:hover { background-color: #0056b3; }
+        #reset-button { background-color: #6c757d; }
+        #reset-button:hover { background-color: #5a6268; }
+
+        /* Product Grid Container */
+        #product-listing-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px;
+            padding: 20px;
+            max-width: 1150px; 
+            margin: 20px auto;
+            justify-items: center; /
+        }
+
+        /* Product Grid Item (Fixed Size) */
+         .product-grid-item {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+            width: 350px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; 
+         }
+         .product-grid-item a {
+             text-decoration: none;
+             color: inherit;
+             display: flex;
+             flex-direction: column;
+             flex-grow: 1; 
+         }
+         .product-grid-item:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+         }
+         .product-grid-item img {
+             max-width: 100%;
+             max-height: 280px; 
+             height: auto;      
+             object-fit: contain;
+             margin-bottom: 15px;
+             border-radius: 4px;
+             align-self: center;
+         }
+ 
+          .product-grid-item a > div {
+               display: flex;
+               flex-direction: column;
+               flex-grow: 1;
+               justify-content: center; 
+               padding: 0 10px; 
+          }
+         .product-grid-item h2 { /* Product Name */
+            font-size: 0.95em;
+            color: #555555;
+            margin-bottom: 5px;
+            line-height: 1.3;
+            font-weight: normal;
+            overflow: hidden;
+         }
+
+         .product-grid-item p { /* Price */
+             font-size: 0.9em;
+             color: #777777;
+             font-weight: normal;
+             margin-top: 5px;
+         }
+
+         .no-results {
+             grid-column: 1 / -1;
+             text-align: center;
+             padding: 40px 20px;
+             font-size: 1.2em;
+             color: #666;
+         }
+
+        /* Responsive adjustments */
+         @media (max-width: 1150px) {
+              #product-listing-container {
+                  grid-template-columns: repeat(2, 1fr);
+                  max-width: 750px;
+              }
+         }
+         @media (max-width: 770px) {
+              #product-listing-container {
+                  grid-template-columns: 1fr;
+                  max-width: 380px;
+              }
+
+         }
+
+        /* Pagination Controls */
+        .pagination-controls { display: flex; justify-content: center; margin: 30px 0 50px 0; gap: 10px; }
+        .pagination-button { padding: 10px 20px; border: 1px solid #ccc; background-color: #f0f0f0; cursor: pointer; border-radius: 5px; }
+        .pagination-button:disabled { background-color: #e0e0e0; cursor: not-allowed; opacity: 0.7; }
+        .pagination-button:not(:disabled):hover { background-color: #ddd; }
+
+         /* Sidenav Styles */
+         .sidenav { height: 100%; width: 0; position: fixed; z-index: 1050; top: 0; right: 0; background-color: #f1f1f1; overflow-x: hidden; padding-top: 60px; transition: 0.5s; box-shadow: -2px 0 5px rgba(0,0,0,0.2); }
+         .sidenav a { padding: 8px 8px 8px 32px; text-decoration: none; font-size: 18px; color: #333; display: block; transition: 0.3s; border-bottom: 1px solid #ddd; }
+         .sidenav a:hover { background-color: #ddd; color: #000; }
+         .sidenav .closebtn { position: absolute; top: 10px; right: 25px; font-size: 36px; margin-left: 50px; border-bottom: none; padding: 0; color: #818181; background-color: transparent; line-height: 1;}
+         .sidenav .closebtn:hover { background-color: transparent; color: #555; }
+         @media screen and (max-height: 450px) { .sidenav {padding-top: 15px;} .sidenav a {font-size: 18px;} }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="headbar">
+            <div class="headbar-container">
+                <div id="lanlogo" style="width: 40px; height: 30px; background-color: grey; border-radius: 50%;"></div>
+                <p>EN</p>
+                <img src="../images/position.png" width="25" height="25" alt="Position" id="positionlogo">
+            </div>
+        </div>
+    </header>
+
+    <div class="searchbar">
+        <div class="search-container">
+            <div class="logo">
+                <a href="index.html"> <img src="../images/home.png" id="home" width="35" height="35" alt="Home"> </a>
+                <a href="index.html"> <h1 id="website-name">Chomthip Sport</h1> </a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search products..." id="input-box" aria-label="Search products">
+                <button type="button" class="searchbutton">Search</button>
+            </div>
+            <div class="search-menu">
+                <img src="../images/default_profile_icon.png" id="account" width="30" height="30" alt="Account">
+                <img src="../images/menu_icon.png" id="menu" width="30" height="30" alt="Menu">
+            </div>
+        </div>
+        <div class="suggestion-box" style="display: none;">
+            <div class="result-box"></div>
+        </div>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="dropdown"> <p tabindex="0">Men</p> <div class="dropdown-content"> <a href="product_listing?category=men&type=Shoes">Shoes</a> <a href="product_listing?category=men&type=Shirt">Shirt</a> <a href="product_listing?category=men&type=Shorts">Shorts</a> <a href="product_listing?category=men&type=Accessories">Accessories</a> </div> </div>
+                <div class="dropdown"> <p tabindex="0">Women</p> <div class="dropdown-content"> <a href="product_listing?category=women&type=Shoes">Shoes</a> <a href="product_listing?category=women&type=Shirt">Shirt</a> <a href="product_listing?category=women&type=Shorts">Shorts</a> <a href="product_listing?category=women&type=Accessories">Accessories</a> </div> </div>
+                <div class="dropdown"> <p tabindex="0">Kid</p> <div class="dropdown-content"> <a href="product_listing?category=kid&type=Shoes">Shoes</a> <a href="product_listing?category=kid&type=Shirt">Shirt</a> <a href="product_listing?category=kid&type=Shorts">Shorts</a> <a href="product_listing?category=kid&type=Accessories">Accessories</a> </div> </div>
+                <div class="dropdown"> <p tabindex="0">Sport</p> <div class="dropdown-content"> <a href="product_listing?category=sport&type=Football%20Shoes">Football Shoes</a> <a href="product_listing?category=sport&type=Football%20Jersey">Football Jersey</a> <a href="product_listing?category=sport&type=Swimsuit">Swimsuit</a> <a href="product_listing?category=sport&type=Basketball%20Shoes">Basketball Shoes</a> <a href="product_listing?category=sport&type=Basketball%20Shirt">Basketball Shirt</a> <a href="product_listing?category=sport&type=Sports%20Accessories">Sports Accessories</a> </div> </div>
+            </div>
+        </nav>
+    </div>
+
+
+    <main>
+        <div class="main-container">
+            <h1 id="search-results-heading" class="search-heading">Search Results</h1>
+            <button id="filter-popup-button" aria-haspopup="true" aria-expanded="false">Filter</button> <div class="filter-container" id="filter-container" role="dialog" aria-labelledby="filter-heading">
+                 <h2 id="filter-heading" style="text-align: center; margin-top: 0; margin-bottom: 20px;">Filters</h2>
+                 <div class="filter-group"> <label for="min-price">Min Price ($)</label> <input type="number" id="min-price" placeholder="e.g., 50" min="0"> </div>
+                 <div class="filter-group"> <label for="max-price">Max Price ($)</label> <input type="number" id="max-price" placeholder="e.g., 300" min="0"> </div>
+                 <div class="filter-group"> <label for="category-filter">Category</label> <select id="category-filter"> <option value="">All Categories</option> <option value="men">Men</option> <option value="women">Women</option> <option value="kid">Kid</option> <option value="sport">Sport</option> </select> </div>
+                 <div class="filter-group"> <label for="brand-filter">Brand</label> <select id="brand-filter"> <option value="">All Brands</option> <option value="nike">Nike</option> <option value="adidas">Adidas</option> <option value="puma">Puma</option> <option value="else">Else</option> </select> </div>
+                 <div class="filter-group">
+                     <label for="type-filter">Type</label>
+                     <select id="type-filter" name="type" disabled>
+                         <option value="">Select Category First</option>
+                         </select>
+                 </div>
+                 <div> <button type="button" id="filter-button">Apply Filters</button> <button type="button" id="reset-button">Reset Filters</button> </div>
+            </div>
+            <div class="product-grid-container" id="product-listing-container">
+                <p class="no-results">Loading search results...</p>
+            </div>
+            <div class="pagination-controls">
+                <button id="prev-page" class="pagination-button" disabled>Previous</button>
+                <button id="next-page" class="pagination-button" disabled>Next</button>
+            </div>
+        </div>
+
+        <div id="mySidenav" class="sidenav">
+            <a href="javascript:void(0)" class="closebtn" id="closeSidenavBtn">&times;</a>
+            <a href="admin_product_list.html">Product List</a>
+            <a href="add_product.html">Add Product</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-left"> <h1>CHOMTHIP SPORT</h1> </div> <div class="footer-right"> <div class="footer-column"> <h3>Contact</h3> <p>012-345-6789</p> </div> <div class="footer-column"> <h3>Follow Us</h3> <p><a href="#">Facebook</a></p> <p><a href="#">Instagram</a></p> <p><a href="#">Line</a></p> </div> <div class="footer-column"> <h3>About</h3> <p><a href="aboutus.html">About Us</a></p> <p><a href="#">Privacy Policy</a></p> <p><a href="#">Terms and Conditions</a></p> </div> </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const productContainer = document.getElementById('product-listing-container');
+        const prevPageButton = document.getElementById('prev-page');
+        const nextPageButton = document.getElementById('next-page');
+        const searchInputResultPage = document.getElementById('input-box');
+        const searchButtonResultPage = document.querySelector('.searchbutton');
+        const searchHeading = document.getElementById('search-results-heading');
+
+        // Filter Elements
+        const minPriceInput = document.getElementById('min-price');
+        const maxPriceInput = document.getElementById('max-price');
+        const categoryFilter = document.getElementById('category-filter');
+        const brandFilter = document.getElementById('brand-filter');
+        const typeFilter = document.getElementById('type-filter'); // 
+        const filterButton = document.getElementById('filter-button');
+        const resetButton = document.getElementById('reset-button');
+        const filterContainer = document.getElementById('filter-container');
+        const filterPopupButton = document.getElementById('filter-popup-button');
+
+        // State Variables
+        const productsPerPage = 9;
+        let currentPage = 0;
+        let allProducts = [];
+        let currentSearchTerm = '';
+        let currentFilters = {};
+
+        // --- Helper Functions ---
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // --- Type Filter Logic ---
+        const typeOptions = {
+            'men': ['Shoes', 'Shirt', 'Shorts', 'Accessories'],
+            'women': ['Shoes', 'Shirt', 'Shorts', 'Accessories'],
+            'kid': ['Shoes', 'Shirt', 'Shorts', 'Accessories'],
+            'sport': ['Football Shoes', 'Football Jersey', 'Swimsuit', 'Basketball Shoes', 'Basketball Shirt', 'Sport Accessories']
+        };
+
+        function updateTypeFilter() {
+            if (!categoryFilter || !typeFilter) return; // Add checks
+            const selectedCategory = categoryFilter.value;
+            typeFilter.innerHTML = ''; // Clear existing options
+            typeFilter.disabled = true;
+
+            const defaultOption = document.createElement('option');
+            defaultOption.value = "";
+
+            if (selectedCategory && typeOptions[selectedCategory]) {
+                defaultOption.textContent = "All Types";
+                typeFilter.appendChild(defaultOption);
+                typeOptions[selectedCategory].forEach(type => {
+                    const option = document.createElement('option');
+                    option.value = type;
+                    option.textContent = type;
+                    typeFilter.appendChild(option);
+                });
+                typeFilter.disabled = false;
+            } else {
+                 defaultOption.textContent = "Select Category First";
+                 typeFilter.appendChild(defaultOption);
+            }
+            typeFilter.value = ""; // Reset type value when category changes
+        }
+
+        // Add event listener to category filter
+        if (categoryFilter) {
+            categoryFilter.addEventListener('change', updateTypeFilter);
+        }
+
+        // --- Fetch Products Function ---
+        async function fetchAndDisplayProducts(searchTerm = currentSearchTerm, filters = currentFilters) {
+             if (!productContainer) return;
+             productContainer.innerHTML = '<p class="no-results">Loading products...</p>';
+             currentPage = 0;
+             currentSearchTerm = searchTerm;
+             currentFilters = filters;
+
+             if (searchHeading) { if (searchTerm) { searchHeading.innerHTML = `Search Results for <span class="search-term-display">"${decodeURIComponent(searchTerm)}"</span>`; } else { searchHeading.textContent = 'Browse Products'; } }
+             if (searchInputResultPage) { searchInputResultPage.value = decodeURIComponent(searchTerm); }
+
+            let url = '/products?';
+            const params = [];
+            if (searchTerm) params.push(`searchTerm=${encodeURIComponent(searchTerm)}`);
+            if (filters.category) params.push(`category=${encodeURIComponent(filters.category)}`);
+            if (filters.brand) params.push(`brand=${encodeURIComponent(filters.brand)}`);
+            if (filters.type) params.push(`type=${encodeURIComponent(filters.type)}`); // Include type filter
+            if (filters.minPrice) params.push(`minPrice=${encodeURIComponent(filters.minPrice)}`);
+            if (filters.maxPrice) params.push(`maxPrice=${encodeURIComponent(filters.maxPrice)}`);
+            url += params.join('&');
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const products = await response.json();
+                allProducts = products;
+                displayProducts();
+                updatePaginationButtons();
+            } catch (error) {
+                console.error('Error fetching products:', error);
+                productContainer.innerHTML = '<p class="no-results">Error loading products. Please try again later.</p>';
+            }
+        }
+
+        // --- Display Products Function ---
+        function displayProducts() {
+             if (!productContainer) return;
+            productContainer.innerHTML = '';
+            const start = currentPage * productsPerPage;
+            const end = start + productsPerPage;
+            const currentProducts = allProducts.slice(start, end);
+            if (allProducts.length === 0) { productContainer.innerHTML = '<p class="no-results">No products found matching your criteria.</p>'; }
+            else {
+                currentProducts.forEach(product => {
+                    const productDiv = document.createElement('div');
+                    productDiv.classList.add('product-grid-item');
+                    const imageUrl = product.image1_url || '/images/placeholder.png';
+                    const productName = product.name || 'N/A';
+                    const priceValue = parseFloat(product.price);
+                    const productPrice = !isNaN(priceValue) ? `$${priceValue.toFixed(2)}` : 'N/A';
+                    productDiv.innerHTML = `
+                        <a href="product_detail/${product.id}">
+                            <img src="${imageUrl}" alt="${productName}">
+                            <div> <h2>${productName}</h2>
+                                <p>${productPrice}</p>
+                            </div>
+                        </a>`;
+                    productContainer.appendChild(productDiv);
+                });
+            }
+        }
+
+        // --- Update Pagination Buttons ---
+        function updatePaginationButtons() { if (!prevPageButton || !nextPageButton) return; prevPageButton.disabled = currentPage === 0; nextPageButton.disabled = (currentPage + 1) * productsPerPage >= allProducts.length; }
+
+        // --- Pagination Event Listeners ---
+         if (prevPageButton) { prevPageButton.addEventListener('click', () => { if (currentPage > 0) { currentPage--; displayProducts(); updatePaginationButtons(); window.scrollTo(0, productContainer.offsetTop - 100); } }); }
+         if (nextPageButton) { nextPageButton.addEventListener('click', () => { if ((currentPage + 1) * productsPerPage < allProducts.length) { currentPage++; displayProducts(); updatePaginationButtons(); window.scrollTo(0, productContainer.offsetTop - 100); } }); }
+
+        // --- Filter Popup Toggle ---
+         if (filterPopupButton && filterContainer) { filterPopupButton.addEventListener('click', (event) => { event.stopPropagation(); const isShown = filterContainer.classList.toggle('show'); filterPopupButton.setAttribute('aria-expanded', isShown); }); document.addEventListener('click', (event) => { if (filterContainer.classList.contains('show') && !filterContainer.contains(event.target) && event.target !== filterPopupButton) { filterContainer.classList.remove('show'); filterPopupButton.setAttribute('aria-expanded', 'false'); } }); }
+
+        // --- Filter Apply/Reset Logic ---
+        function applyFilters() {
+             // Read values from ALL filters
+             currentFilters = {
+                 minPrice: minPriceInput.value.trim(),
+                 maxPrice: maxPriceInput.value.trim(),
+                 category: categoryFilter.value,
+                 brand: brandFilter.value,
+                 type: typeFilter.value // Get type value
+             };
+             fetchAndDisplayProducts(currentSearchTerm, currentFilters);
+             if (filterContainer) filterContainer.classList.remove('show');
+              filterPopupButton.setAttribute('aria-expanded', 'false');
+         }
+
+        function resetFiltersAndFetch() {
+             if (minPriceInput) minPriceInput.value = '';
+             if (maxPriceInput) maxPriceInput.value = '';
+             if (categoryFilter) categoryFilter.value = '';
+             if (brandFilter) brandFilter.value = '';
+             if (typeFilter) {
+                 typeFilter.value = '';
+                 typeFilter.innerHTML = '<option value="">Select Category First</option>';
+                 typeFilter.disabled = true;
+             }
+             currentFilters = {};
+             fetchAndDisplayProducts(currentSearchTerm, currentFilters);
+              if (filterContainer) filterContainer.classList.remove('show');
+               filterPopupButton.setAttribute('aria-expanded', 'false');
+         }
+
+        if (filterButton) { filterButton.addEventListener('click', applyFilters); }
+        if (resetButton) { resetButton.addEventListener('click', resetFiltersAndFetch); }
+
+         // --- Search functionality within the results page ---
+         function performSearchOnResultPage() {
+             if (!searchInputResultPage) return;
+            const searchTerm = searchInputResultPage.value.trim();
+            const keepFilters = true; // Or false to reset filters
+            let newUrl = `${window.location.pathname}?searchTerm=${encodeURIComponent(searchTerm)}`;
+            let filtersToUse = {};
+             if(keepFilters) {
+                 filtersToUse = currentFilters;
+                 Object.keys(currentFilters).forEach(key => { if (currentFilters[key]) newUrl += `&${key}=${encodeURIComponent(currentFilters[key])}`; });
+             }
+            window.history.pushState({ path: newUrl }, '', newUrl);
+            fetchAndDisplayProducts(searchTerm, filtersToUse);
+        }
+        if (searchButtonResultPage) { searchButtonResultPage.addEventListener('click', performSearchOnResultPage); }
+        if (searchInputResultPage) { searchInputResultPage.addEventListener('keypress', function(event) { if (event.key === 'Enter' || event.keyCode === 13) { event.preventDefault(); performSearchOnResultPage(); } }); }
+        else { console.error("Search input box not found on results page."); }
+
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialSearchTerm = getQueryParam('searchTerm') || '';
+            currentFilters = {
+                 minPrice: getQueryParam('minPrice') || '',
+                 maxPrice: getQueryParam('maxPrice') || '',
+                 category: getQueryParam('category') || '',
+                 brand: getQueryParam('brand') || '',
+                 type: getQueryParam('type') || '' 
+            };
+
+             if (minPriceInput) minPriceInput.value = currentFilters.minPrice;
+             if (maxPriceInput) maxPriceInput.value = currentFilters.maxPrice;
+             if (categoryFilter) categoryFilter.value = currentFilters.category;
+             if (brandFilter) brandFilter.value = currentFilters.brand;
+
+             updateTypeFilter();
+             if (typeFilter) typeFilter.value = currentFilters.type;
+
+            fetchAndDisplayProducts(initialSearchTerm, currentFilters);
+        });
+
+    </script>
+
+    <script src="../js/suggestion_box.js"></script>
+    <script src="../js/sidenav.js"></script>
+    <script src="../js/search_handler.js"></script>
+    <script src="../js/account_icon_handler.js"></script>
+
+</body>
+</html>
